@@ -10,6 +10,9 @@ TEXT = (
 
 
 def main() -> None:
+    # The gate accepts 1-179 characters of non-blank UTF-8 text.
+    if not 1 <= len(TEXT) <= 179 or not TEXT.strip():
+        raise ValueError("entry text must be 1-179 non-blank characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(TEXT)
